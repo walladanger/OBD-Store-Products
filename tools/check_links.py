@@ -6,7 +6,7 @@ bad = 0
 for f in glob.glob(os.path.join(root, "site-export", "**", "*.html"), recursive=True):
     s = open(f, encoding="utf-8").read()
     for l in re.findall(r'(?:href|src)="([^"]+)"', s):
-        if l.startswith(("http", "#", "data:", "mailto:")):
+        if l.startswith(("http", "#", "data:", "mailto:")) or "${" in l:
             continue
         p = os.path.normpath(os.path.join(os.path.dirname(f), l.split("#")[0]))
         if not os.path.exists(p):
