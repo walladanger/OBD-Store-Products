@@ -1,0 +1,99 @@
+{
+  "id": "vag-can-pro",
+  "sku": "OBD-VCP551-245",
+  "name": "VCP VAG CAN PRO V5.5.1 USB diagnostic cable",
+  "category": "VAG diagnostic interface (CAN, UDS, K-line)",
+  "status": "draft - USB identity checked on one unit; no car test; no price set",
+  "spec_doc": "README.md",
+  "sheet": "SHEET.md",
+  "connectors": {
+    "vehicle": "OBD-II (SAE J1962) 16-pin male",
+    "host": "USB-A, FTDI FT245R FIFO to an on-board microcontroller"
+  },
+  "chip": "FTDI FT245R (USB FIFO) + protocol microcontroller",
+  "usb_vid_pid": "0403:6001",
+  "usb_product_string": "FT245R USB FIFO",
+  "first_unit": {
+    "serial": "A90QMD53",
+    "com_port": "COM5",
+    "driver": "FTDI, status OK",
+    "recorded": "2026-11-27"
+  },
+  "tested_hardware": {
+    "recorded": "2026-11-27",
+    "windows": "Windows 11",
+    "chip": "FTDI FT245R (USB to parallel FIFO)",
+    "vid": "0403",
+    "pid": "6001",
+    "usb_name": "FT245R USB FIFO",
+    "serial": "A90QMD53",
+    "windows_device": "USB Serial Converter + USB Serial Port",
+    "com_port": "COM5",
+    "driver": "FTDI (installed automatically), status OK"
+  },
+  "protocols": [
+    "CAN TP2.0",
+    "UDS (ISO 14229)",
+    "KWP2000",
+    "K-line (ISO 9141)"
+  ],
+  "not_supported": [
+    "ELM327 apps",
+    "VCDS",
+    "ODIS",
+    "non-VAG makes"
+  ],
+  "capabilities": [
+    "Fault codes: read and clear in all supported control modules.",
+    "Live data / measuring blocks.",
+    "Coding (long coding and short coding) and adaptations.",
+    "Basic settings and output tests (depending on module)."
+  ],
+  "vehicle_coverage": "VW, Audi, Seat and Skoda from older K-line models through CAN and UDS models (roughly 1996 to the mid 2010s). Example: 2014 VW CC. Newest MQB / MLB-Evo and gateway-protected cars may have limited coverage - check the software's vehicle list.",
+  "software": [
+    {
+      "name": "VAG CAN PRO 5.5.1",
+      "note": "run vagcanpro.exe as administrator; USB licence dongle on some kits"
+    }
+  ],
+  "setup": [
+    "Install the VCP software from the supplied CD or a download (for example to C:\\vcp6).",
+    "Plug in the cable; if Device Manager shows FT245R USB FIFO with a yellow mark, update the driver from the VCP driver folder.",
+    "Confirm it appears under Ports as USB Serial Port (COMx).",
+    "Plug in the licence dongle, if the kit includes one.",
+    "Connect the cable to the car's OBD port and turn the ignition ON (engine off).",
+    "Run vagcanpro.exe as administrator, let it detect the interface, then select a control module.",
+    "Before changing any coding, save the original coding."
+  ],
+  "troubleshooting": [
+    {"symptom": "Software can't find the interface", "fix": "Install the VCP driver from the software folder. Try another USB port. Run as administrator."},
+    {"symptom": "Software runs in demo mode or won't start", "fix": "Licence dongle missing or not detected."},
+    {"symptom": "No response from modules", "fix": "Ignition off, wrong protocol selected, or module not supported."},
+    {"symptom": "ELM327 app can't read the cable", "fix": "Expected. Use the VCP software."}
+  ],
+  "requirements": [
+    "Windows PC with a USB-A port",
+    "VAG CAN PRO 5.5.1 software (licensed separately)"
+  ],
+  "in_box": [
+    "1 x VCP VAG CAN PRO V5.5.1 USB to OBD-II 16-pin cable (FTDI FT245R)",
+    "Software CD (VCP software and drivers)",
+    "USB licence dongle (on some variants)"
+  ],
+  "safety": "Coding and adaptations change how the car's modules behave. Keep the battery voltage stable (use a charger for long sessions) and save original values before making changes.",
+  "power": "Not recorded (FT245R link); 12 V on OBD pin 16 is present for the car's bus.",
+  "photos": [],
+  "cable_length_m": null,
+  "price_usd": null,
+  "units_on_hand": null,
+  "units_tested": 0,
+  "units_report_folder": "units/",
+  "selling_notes": [
+    "VCP software is a paid, licensed product from its original developer; clone kits often ship unlicensed copies and dongles. Confirm what you may legally ship before including software or a dongle.",
+    "Test each unit with its software on a car before listing what it reaches."
+  ],
+  "notes": [
+    "The FT245R talks to an on-board microcontroller that handles CAN, UDS and K-line; it does not answer ELM327 AT commands.",
+    "Be precise about which modules and model years a unit reached; list only what its report shows."
+  ]
+}

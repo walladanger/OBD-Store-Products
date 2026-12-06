@@ -1,0 +1,97 @@
+{
+  "id": "galletto-1260",
+  "sku": "OBD-GAL1260-FT",
+  "name": "EOBD2 Galletto 1260 USB ECU flasher cable",
+  "category": "ECU flashing cable (K-line)",
+  "status": "draft - USB identity checked on one unit; no read/write test; no price set",
+  "spec_doc": "README.md",
+  "sheet": "SHEET.md",
+  "connectors": {
+    "vehicle": "OBD-II (SAE J1962) 16-pin male",
+    "host": "USB-A, USB serial (COM) port"
+  },
+  "chip": "FTDI FT232R",
+  "usb_vid_pid": "0403:6001",
+  "usb_product_string": "EOBD2",
+  "first_unit": {
+    "serial": "47514789",
+    "com_port": "COM4",
+    "driver": "FTDI 2.12.36.20 (Windows Update), status OK",
+    "elm327": "no reply (expected)",
+    "recorded": "2026-11-27"
+  },
+  "tested_hardware": {
+    "recorded": "2026-11-27",
+    "windows": "Windows 11",
+    "chip": "FTDI FT232R",
+    "vid": "0403",
+    "pid": "6001",
+    "usb_name": "EOBD2",
+    "serial": "47514789",
+    "windows_device": "USB Serial Converter + USB Serial Port",
+    "com_port": "COM4",
+    "driver": "FTDI 2.12.36.20 (installed by Windows Update), status OK",
+    "elm327": "no reply to ATZ / ATI at 9600, 10400, 38400 and 115200 baud (expected)"
+  },
+  "protocols": [
+    "K-line (OBD pin 7) ECU flash read/write"
+  ],
+  "not_supported": [
+    "CAN-only protected ECUs (Bosch MED17 / EDC17, Simos 8+)",
+    "fault codes, live data, coding",
+    "ELM327 apps"
+  ],
+  "supported_ecus": {
+    "Bosch": "EDC15 (C2, C3, C4, C5, C6, C7, P, VM); EDC16 (C8, C9, C31, C34, C39, U1, U31) - older software versions only; ME7.1, ME7.1.1, ME7.5, ME7.2.x, ME7.3.x (Boot mode); M2.1, M5.2, ME2.1, ME744 / ME745",
+    "Siemens": "MS41 / MS42 / MS43; MSS50 / 52 / 53 / 54; SID 801 / 804 / 806 / 881; Sirius 32 / 34",
+    "Marelli": "IAW 48P2, 49F, 4AF, 59F, 5NF",
+    "Delphi": "DDCR"
+  },
+  "typical_vehicles": "VW / Audi / Seat / Skoda 1.9 TDI PD and 1.8T (roughly 1998 to 2007), BMW E36 / E46 / E39 / E53, PSA HDi, Fiat / Alfa JTD and similar.",
+  "capabilities": [
+    "Reads and writes ECU flash (for example 29F400 / 29F800 chips) over K-line, OBD pin 7.",
+    "Some ECUs need Boot mode - a pin on the ECU board bridged to ground, done on the bench.",
+    "No checksum correction, no immobilizer (EEPROM) reading.",
+    "Not a scan tool: no fault codes, live data, coding or adaptations."
+  ],
+  "power": "USB powers the chip; +12 V on OBD pin 16. Keep a battery charger on the car while flashing.",
+  "setup": [
+    "Plug in the cable and let Windows install the FTDI driver.",
+    "Device Manager: check the port (for example COM4). Keep it below COM10.",
+    "If the software will not detect the cable, roll back to the older FTDI driver supplied with the cable and stop Windows updating it.",
+    "Install and run the New Serial / ECU Flasher software, then select the ECU type.",
+    "Connect a battery charger or stable power supply to the car, then turn the ignition on.",
+    "Always read and save the original file before writing anything."
+  ],
+  "troubleshooting": [
+    {"symptom": "Software says the interface isn't found", "fix": "Driver mismatch. Roll back to the cable's original FTDI driver. Check the port is below COM10."},
+    {"symptom": "No communication with the ECU", "fix": "ECU not supported, ignition off, or Boot mode needed."},
+    {"symptom": "Read finishes with a checksum error, or the file is full of 0xFF", "fix": "Counterfeit FTDI chip dropping bytes, or unstable voltage. Use a charger and a short USB cable, retry."},
+    {"symptom": "Car won't start after a write", "fix": "Restore the original file. Galletto does not correct checksums, so the file must already be checksum-correct."}
+  ],
+  "requirements": [
+    "Windows PC with a USB-A port",
+    "ECU flashing software that supports EOBD2-type interfaces",
+    "Battery charger or stable 12 V supply on the car"
+  ],
+  "in_box": [
+    "1 x EOBD2 Galletto 1260 USB to OBD-II 16-pin cable (FTDI FT232R)",
+    "Software CD (New Serial / ECU Flasher), if included by the seller"
+  ],
+  "safety": "ECU flashing can disable a vehicle if interrupted or if a wrong file is written. Keep the battery voltage stable, don't let the PC sleep, and keep a backup of the original read.",
+  "photos": [],
+  "cable_length_m": null,
+  "price_usd": null,
+  "units_on_hand": null,
+  "units_tested": 0,
+  "units_report_folder": "units/",
+  "selling_notes": [
+    "Clone of FG Technology's EOBD2 interface; avoid FG Technology names and logos in the listing.",
+    "The 'New Serial' / ECU Flasher software bundled with clones is commonly an unlicensed copy: confirm what you may legally ship before including any software or CD.",
+    "US: the EPA has pursued Clean Air Act cases against sellers of tuning products that defeat emissions controls; keep the listing to reading and backing up ECU data, with no delete or defeat claims. Not legal advice."
+  ],
+  "notes": [
+    "The 'EOBD2' USB name is what the Galletto software looks for to recognise the cable.",
+    "List only what a unit actually passed in its test report; never write to a customer car as a test."
+  ]
+}

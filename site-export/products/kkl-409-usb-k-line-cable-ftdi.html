@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - OBD Store</title>
+<meta name="description" content="USB to OBD-II K-line interface with an FTDI FT232R chip, for VW, Audi, Seat and Skoda with K-line diagnostics (about 1996 to 2005).">
+<style>
+:root{--ink:#14171c;--muted:#5b6270;--paper:#fbfaf7;--rule:#e3ded4;--soft:#f3f1ec;
+--accent:#8e1b1b;--draft:#b45309;--ok:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);
+font:15px/1.62 "Segoe UI",system-ui,-apple-system,sans-serif}
+.band{background:linear-gradient(130deg,#14171c 0%,#242a33 62%,#3a2323 100%);color:#fff;
+padding:46px 24px 38px}
+.wrap{max-width:1040px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.18em;color:#a9b0ba;font-weight:700;text-transform:uppercase}
+.band h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:12px 0 8px;max-width:20ch;letter-spacing:-.01em}
+.band .tag{color:#d7dbe0;max-width:62ch;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#e8eaee;
+padding:4px 10px;border-radius:99px;font-size:12px}
+.chip.draft{background:#3a2411;border-color:#7a4b15;color:#f3c37a;font-weight:700}
+.chip.ok{background:#10301c;border-color:#2c6b42;color:#8fe0ac;font-weight:700}
+main.wrap{padding:34px 20px 56px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:34px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.gallery .main{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--rule);
+border-radius:12px;padding:10px}
+.thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer}
+.thumbs img:hover{border-color:var(--accent)}
+.nophoto{aspect-ratio:4/3;display:grid;place-items:center;border:1.5px dashed #cfc8ba;border-radius:12px;
+color:var(--muted);background:#fff;text-align:center;font-size:13px;padding:24px}
+.pricebox{border:1px solid var(--rule);border-radius:12px;background:#fff;padding:16px 18px;margin-bottom:22px}
+.pricebox .price{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.pricebox .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.note{margin-top:12px;padding:10px 12px;border-left:3px solid var(--draft);background:#fff8ec;
+color:#5b4210;font-size:13px;border-radius:0 6px 6px 0}
+h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--rule)}
+h3{font-size:15px;margin:0 0 6px}
+.glance{margin:0}
+.glance div{display:grid;grid-template-columns:132px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--rule)}
+.glance dt{color:var(--muted);font-size:13px}
+.glance dd{margin:0;font-size:13.5px}
+.specgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 34px}
+@media(max-width:760px){.specgrid{grid-template-columns:1fr}}
+.specgrid div{display:grid;grid-template-columns:150px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule)}
+.specgrid .k{color:var(--muted);font-size:13px}
+.specgrid .v{font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+ul,ol{margin:0;padding-left:20px}li{margin:5px 0}
+table.data{border-collapse:collapse;width:100%;font-size:13.5px;background:#fff;
+border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+table.data th{background:var(--soft);text-align:left;font-size:11.5px;letter-spacing:.08em;
+text-transform:uppercase;color:var(--muted);padding:9px 12px}
+table.data td{padding:9px 12px;border-top:1px solid var(--rule);vertical-align:top}
+.pass{color:var(--ok);font-weight:600}.todo{color:var(--draft);font-weight:600}
+.box{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:18px 20px}
+.box.warn{background:#fff8ec;border-color:#ead7ae;color:#5b4210;font-size:13px}
+.docs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.docs a{display:inline-block;padding:9px 14px;border:1px solid var(--rule);border-radius:8px;
+background:#fff;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600}
+.docs a:hover{border-color:var(--accent);color:var(--accent)}
+footer.site{border-top:1px solid var(--rule);margin-top:46px;padding:18px 0 0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:26px}
+@media(max-width:780px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;
+display:flex;flex-direction:column}
+.card .shot{aspect-ratio:4/3;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.card .shot img{width:100%;height:100%;object-fit:cover}
+.card .shot.empty{color:var(--muted);font-size:13px;border-bottom:1px dashed #cfc8ba}
+.card .body{padding:18px 20px 20px}
+.card h3{font-size:18px;margin:8px 0 6px}
+.card p{font-size:13.5px;color:#3d4350;margin:0 0 12px}
+.card .meta{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.card a.go{font-size:13px;font-weight:700;color:var(--accent);text-decoration:none}
+.price{font-weight:700}
+@media print{.band{background:#14171c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.docs,footer.site{display:none}main.wrap{padding:18px 0}}
+</style></head><body>
+<header class="band"><div class="wrap">
+  <div class="eyebrow">OBD Store &middot; product sheet</div>
+  <h1>KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R</h1>
+  <p class="tag">K-line diagnostic passthrough for VAG cars of the pre-CAN era.</p>
+  <div class="chips"><span class="chip">SKU OBD-KKL409-FT</span><span class="chip draft">DRAFT</span>
+  <span class="chip">Diagnostic cables</span>
+  <span class="chip">0 units tested</span></div>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="gallery"><img id="hero" class="main" src="../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-1.jpg" alt="KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - photo 1"><div class="thumbs"><img src="../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-1-thumb.jpg" alt="KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - photo 1" onclick="document.getElementById('hero').src='../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-1.jpg'"><img src="../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-2-thumb.jpg" alt="KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - photo 2" onclick="document.getElementById('hero').src='../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-2.jpg'"><img src="../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-3-thumb.jpg" alt="KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - photo 3" onclick="document.getElementById('hero').src='../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-3.jpg'"><img src="../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-4-thumb.jpg" alt="KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - photo 4" onclick="document.getElementById('hero').src='../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-4.jpg'"><img src="../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-5-thumb.jpg" alt="KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - photo 5" onclick="document.getElementById('hero').src='../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-5.jpg'"><img src="../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-6-thumb.jpg" alt="KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R - photo 6" onclick="document.getElementById('hero').src='../images/kkl-409-usb-k-line-cable-ftdi/kkl-409-usb-k-line-cable-ftdi-6.jpg'"></div></div>
+    <aside>
+      <div class="pricebox">
+        <div class="price">not set</div>
+        <div class="sub">Suggested USD 24.99; not confirmed</div>
+        <div class="note">Draft: 0 units tested and no price set. This listing is not ready to publish until a unit passes its test and a price is confirmed.</div>
+      </div>
+      <h2 style="margin-top:0">At a glance</h2>
+      <dl class="glance"><div><dt>Role</dt><dd>USB to OBD-II K-line diagnostic interface (KL / KKL 409.1 type)</dd></div><div><dt>USB chip</dt><dd>FTDI FT232R (FT232RL / FT232RQ family)</dd></div><div><dt>USB ID</dt><dd>0403:6001, name &quot;FT232R USB UART&quot;, REV 0600</dd></div><div><dt>First unit</dt><dd>Serial AM6KP9MU, COM3, Windows 11, driver OK (2026-11-27)</dd></div><div><dt>Vehicle side</dt><dd>OBD-II / SAE J1962 16-pin male</dd></div><div><dt>Protocols</dt><dd>ISO 9141-2, ISO 14230-4 KWP2000, VW KW1281</dd></div><div><dt>Power</dt><dd>USB bus power for the chip; +12 V on OBD pin 16 for the K-line driver</dd></div><div><dt>Software</dt><dd>VCDS-Lite, VAG-COM 311 / 409.1-era tools, generic KKL software</dd></div><div><dt>Status</dt><dd>Draft - identity checked, no unit report, no price</dd></div></dl>
+    </aside>
+  </section>
+
+  <h2>Specifications</h2>
+  <div class="specgrid"><div><span class="k">USB chip</span><span class="v">FTDI FT232R (FT232RL / FT232RQ)</span></div><div><span class="k">USB ID</span><span class="v">0403:6001, USB name &quot;FT232R USB UART&quot;</span></div><div><span class="k">USB serial (first unit)</span><span class="v">AM6KP9MU, REV 0600</span></div><div><span class="k">Latency timer</span><span class="v">Set to 1 ms for K-line work (stock is 16 ms)</span></div><div><span class="k">PC connection</span><span class="v">USB-A, appears as a COM port</span></div><div><span class="k">Vehicle connection</span><span class="v">OBD-II (SAE J1962) 16-pin male</span></div><div><span class="k">Protocols</span><span class="v">ISO 9141-2, ISO 14230 KWP2000 (K-line), VW KW1281</span></div><div><span class="k">Power</span><span class="v">12 V from OBD pin 16 (K-line driver); USB powers the chip</span></div><div><span class="k">Operating system</span><span class="v">Windows 10 / 11 (FTDI drivers also exist for macOS and Linux)</span></div><div><span class="k">Housing</span><span class="v">Translucent red, snap-fit</span></div></div>
+
+  <div class="two">
+    <section><h2>Protocols</h2>
+      <table class="data"><thead><tr><th>Protocol</th><th>What it is</th></tr></thead>
+      <tbody><tr><td><strong>ISO 9141-2</strong></td><td>10.4 kbaud single-wire K-line on pin 7, optional L-line on pin 15; the classic pre-2000 OBD-II / VAG diagnostic layer. 5-baud address, then 10.4 kbaud data.</td></tr><tr><td><strong>ISO 14230-4 KWP2000</strong></td><td>Same physical layer as ISO 9141-2 but with a richer message format; used by many VAG modules and other European cars up to about 2007.</td></tr><tr><td><strong>VW KW1281</strong></td><td>VAG&#x27;s older proprietary K-line protocol (also called KWP1281) used by engine, ABS, airbag, central locking and instrument modules on 1990s/early-2000s cars.</td></tr><tr><td><strong>KWP2000 over K-line</strong></td><td>Some non-VAG K-line cars (Fiat, Alfa, some Asian models) use KWP2000; generic KKL software can reach them where the software has the definitions.</td></tr></tbody></table></section>
+    <section><h2>Coverage</h2><ul><li>VW, Audi, Seat and Skoda with K-line diagnostics, roughly 1996-2005; some models kept K-line to 2007.</li><li>Classic examples: Golf III/IV, Passat B5, Bora, Polo, New Beetle, Audi A3 8L, A4 B5, TT 8N, Seat Ibiza/Cordoba, Skoda Octavia I.</li><li>Other OBD-II cars of the same era that use ISO 9141-2 or KWP2000 on pin 7, with the right software.</li><li>Not for CAN cars: most VW/Audi from about 2005 (Golf V, Passat B6, Touran, Caddy 2K), every US-market car from model year 2008, and anything needing UDS.</li><li>Not for SAE J1850 PWM/VPW (older Ford/GM), not for ELM327 phone apps, not for CAN-only modules.</li></ul></section>
+  </div>
+
+  <h2>What has been tested on a unit</h2>
+  <table class="data"><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody><tr><td>USB identity</td><td class="pass">PASS on first unit - 0403:6001, FT232R USB UART, serial AM6KP9MU, COM3, driver OK.</td></tr><tr><td>ELM327 probe</td><td class="">No reply to ATZ/ATI at 38400 - expected for a dumb KKL cable.</td></tr><tr><td>K-line echo</td><td class="todo">NOT RUN - needs 12 V on pin 16 and a loopback/echo jig; this is the gate for a unit report.</td></tr><tr><td>Car test</td><td class="todo">NOT RUN - connect to a known K-line VAG car and read one module.</td></tr><tr><td>Visual / label</td><td class="">Photos taken; label reads &quot;KKL VAG-COM for 409.1&quot; with CE mark.</td></tr></tbody></table>
+
+  <div class="two">
+    <section><h2>Software and drivers</h2><ul><li><strong>VCDS-Lite (Ross-Tech)</strong> - The free/lite edition is explicitly aimed at third-party K-line interfaces; the cable must be tested with it before the listing claims support.</li><li><strong>VAG-COM 311 / 409.1-era releases</strong> - The software the &quot;409.1&quot; name comes from. Old 16-bit releases only scan COM1-COM4, so keep the FTDI port low.</li><li><strong>Generic KKL / K-line tools</strong> - Any program that opens a plain COM port and speaks KWP1281, KWP2000 or ISO 9141-2.</li><li><strong>FTDI VCP driver</strong> - Windows 10/11 install it automatically. If not: Device Manager &gt; the device &gt; Update driver &gt; Search automatically, or install FTDI&#x27;s CDM package.</li></ul></section>
+    <section><h2>Setup</h2><ol><li>Plug the cable into a USB-A port and wait for the FTDI driver to load.</li><li>Device Manager &gt; Ports (COM &amp; LPT): note the COM number (first unit was COM3).</li><li>Port Properties &gt; Port Settings &gt; Advanced: set Latency Timer to 1 ms (stock 16 ms adds lag).</li><li>Keep the port in COM1-COM4 if you will use old VAG-COM releases.</li><li>Plug the OBD end into the car, ignition ON (engine off is fine for module reads).</li><li>In the software pick the COM port, run its interface test, then open a control module.</li></ol></section>
+  </div>
+
+  <div class="two">
+    <section><h2>In the box</h2><ul><li>1 x KKL 409.1 USB to OBD-II cable</li></ul>
+      <h3 style="margin-top:16px">You also need</h3><ul><li>Windows 10 or 11 PC with a USB-A port</li><li>K-line diagnostic software that supports KKL interfaces</li></ul></section>
+    <section><h2>Packaging and labels</h2><ul><li>One cable per anti-static bag, then a padded mailer or small box.</li><li>Include a one-page card: what it is, the COM-port steps, latency-timer setting, and the K-line-only limitation.</li><li>Label the bag with the SKU and the first-unit serial range if units are serialised.</li><li>Do not ship in a plain envelope - the OBD plug and shell do not survive letter mail.</li></ul></section>
+  </div>
+
+  <div class="two">
+    <section><h2>Production and sourcing</h2><ul><li>This is a commodity KKL 409.1 design sold under many names; the FT232R is the value-add over CH340-based clones because the FTDI driver is stable on Windows 10/11.</li><li>Ask the supplier for the board photo and the chip marking before reordering: FT232R vs CH340 vs a cloned FTDI die changes the driver story and the support burden.</li><li>Similar cables list around $13-27 on Newegg (Nov 2026), so the suggested $24.99 sits at the upper-middle of the market; the differentiator is the tested identity and the support card.</li><li>No unit cost, MOQ or supplier is recorded yet - fill these in before setting a real price.</li></ul></section>
+    <section><h2>Compliance and naming</h2><ul><li>CE mark on the shell is the factory&#x27;s claim, not a certificate held here.</li><li>&quot;VAG-COM&quot;, &quot;VCDS&quot; and &quot;Ross-Tech&quot; are Ross-Tech trademarks. Use them only as a factual compatibility statement (&quot;works with VCDS-Lite&quot;), never in the product name or logo.</li><li>&quot;KKL 409.1&quot; is a generic industry designator, not a brand.</li><li>The cable only reads/writes diagnostic data; it does not alter emissions software by itself. Emissions tampering law still applies to what the user does with it.</li><li>Selling a diagnostic cable is not the same as selling software; do not bundle VCDS or VAG-COM without a licence.</li></ul></section>
+  </div>
+
+  <section><h2>Open questions</h2><ul><li>Board photo and chip marking - genuine FT232R or a clone?</li><li>Measured cable length and connector type (straight or 90-degree OBD plug).</li><li>Does it pass the K-line echo test, and on which car was it first proven?</li><li>Does VCDS-Lite actually connect through it, and on which module?</li><li>Unit cost, MOQ, lead time and units on hand.</li><li>Retail price (currently blank; $24.99 is only a suggestion).</li></ul></section>
+
+  <section><h2>Documents and sources</h2>
+    <div class="docs">
+      <a href="../datasheets/kkl-409-usb-k-line-cable-ftdi-datasheet.pdf">Data sheet (PDF)</a>
+      <a href="../../kkl-409-clip/SHEET.md">Short sheet (MD)</a>
+      <a href="../../kkl-409-clip/PRODUCTION.md">Production detail (MD)</a>
+      <a href="../store-description.html">Store catalogue</a>
+    </div>
+    <ul style="margin-top:14px"><li><a href="https://cdn-shop.adafruit.com/datasheets/DS_FT232R.pdf" rel="noopener">FT232R datasheet (FTDI, v2.07)</a></li><li><a href="https://testerpresent.com.au/DiagInfo/kline_iso9141_deep_dive.pdf" rel="noopener">ISO 9141 / K-line technical deep dive</a></li><li><a href="https://www.ross-tech.com/vcds-lite/" rel="noopener">Ross-Tech VCDS-Lite</a></li><li><a href="https://www.newegg.com/" rel="noopener">KKL 409.1 market listings (Newegg, Nov 2026)</a></li></ul>
+  </section>
+
+  <p class="box warn" style="margin-top:28px">Diagnostics and ECU work change how a car behaves. Keep battery voltage stable (use a charger for long sessions) and save original values or files before changing anything.</p>
+  <footer class="site">OBD Store &middot; KKL 409.1 USB K-Line OBD2 Cable, FTDI FT232R &middot; SKU OBD-KKL409-FT
+  &middot; Facts recorded 2026-12-06. Draft products are not offers for sale.</footer>
+</main></body></html>

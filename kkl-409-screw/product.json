@@ -1,0 +1,107 @@
+{
+  "id": "kkl-409-screw",
+  "sku": "OBD-KKL409-LED",
+  "name": "KKL 409.1 USB K-line cable (screw shell, LED)",
+  "label_text": "VAG KKL",
+  "category": "OBD2 diagnostic cable",
+  "status": "draft - chip stated for the model but not confirmed on a unit; no unit tested; no price set",
+  "sheet": "SHEET.md",
+  "connectors": {
+    "vehicle": "OBD-II (SAE J1962) 16-pin male",
+    "host": "USB-A, shows as a USB serial (virtual COM) port"
+  },
+  "obd_pins_expected": {
+    "4": "chassis ground",
+    "5": "signal ground",
+    "7": "K-line",
+    "15": "L-line",
+    "16": "+12 V battery (powers the K-line driver)"
+  },
+  "obd_pins_verified": false,
+  "protocols": [
+    "ISO 9141-2 (K-line)",
+    "ISO 14230 KWP2000 on K-line",
+    "VW KW1281 (older VAG modules)"
+  ],
+  "not_supported": [
+    "CAN (ISO 15765) - most VW/Audi 2005 and later, every US-market car 2008 and later",
+    "SAE J1850 PWM / VPW (older Ford / GM)",
+    "UDS over CAN",
+    "ELM327 apps"
+  ],
+  "vehicle_coverage": "VW, Audi, Seat and Skoda with K-line diagnostics, roughly 1996-2005 (some models to 2007); other K-line OBD-II cars of that era with suitable software. Check the car uses K-line, not CAN.",
+  "software": [
+    {
+      "name": "VCDS-Lite (Ross-Tech)",
+      "note": "made for third-party K-line cables; confirm with this cable before listing"
+    },
+    {
+      "name": "VAG-COM 311 / 409.1-era releases",
+      "note": "older K-line software; keep the port in COM1-COM4"
+    },
+    {
+      "name": "Generic K-line / KKL software",
+      "note": "any program that drives a plain COM-port KKL interface"
+    },
+    {
+      "name": "Tools that need the FTDI D2XX driver",
+      "note": "expected FTDI chip - confirm from the unit report first"
+    }
+  ],
+  "chip": "FTDI FT232R (stated for the model; confirm on a unit)",
+  "usb_vid_pid": "0403:6001 (stated; confirm on a unit)",
+  "usb_product_string": null,
+  "tested_hardware": {
+    "recorded": null,
+    "note": "No Identify-Cable.bat report yet. The screw shell exposes the board, so the chip can be read directly."
+  },
+  "power": "USB powers the chip; +12 V on OBD pin 16 powers the K-line driver",
+  "setup": [
+    "Plug the cable into the PC and let Windows install the USB-serial driver.",
+    "Device Manager > Ports: note the COM number.",
+    "If the chip is FTDI, set the latency timer to 1 ms and keep the port in COM1-COM4.",
+    "Select that COM port in the diagnostic software.",
+    "Plug the cable into the car's OBD-II port and switch the ignition ON."
+  ],
+  "requirements": [
+    "Windows 10 or 11 PC with a USB-A port",
+    "K-line diagnostic software that supports KKL interfaces"
+  ],
+  "in_box": [
+    "1 x KKL 409.1 USB to OBD-II cable"
+  ],
+  "cable_length_m": null,
+  "price_usd": null,
+  "market_reference": "Similar KKL 409.1 cables list for about $13-27 on Newegg (Nov 2026).",
+  "units_on_hand": null,
+  "units_tested": 0,
+  "units_report_folder": "units/",
+  "physical": {
+    "shell": "translucent red, 4 Phillips screws",
+    "led": "yes, small red LED under the label",
+    "cable": "red translucent USB cable",
+    "colour": "red"
+  },
+  "photos": [
+    "photos/kkl-409-screw_full_11665.jpg",
+    "photos/kkl-409-screw_full_11696.jpg",
+    "photos/kkl-409-screw_label-led-closeup_11668.jpg"
+  ],
+  "notes": [
+    "Same KKL 409.1 family as kkl-409-clip; the screw shell exposes the board, so the chip can be read directly.",
+    "Chip and USB ID are per the model spec (FT232R, 0403:6001) - the first unit report confirms or corrects them.",
+    "The CE mark on the shell is the factory's claim; you are the seller of record for what you list.",
+    "VAG-COM, VCDS and Ross-Tech are Ross-Tech product names; keep them out of the title and photos' main text. A 'works with VCDS-Lite' line is a compatibility statement - confirm it first."
+  ],
+  "listing": {
+    "title": "KKL 409.1 USB K-Line OBD2 Diagnostic Cable for VW, Audi, Seat, Skoda (about 1996-2005) - screw shell with LED",
+    "bullets": [
+      "USB to OBD-II K-line interface (KKL 409.1 type) for older VW-group cars",
+      "Talks ISO 9141-2, KWP2000 on K-line and VW KW1281",
+      "Shows up in Windows as a COM port; works with K-line diagnostic software such as VCDS-Lite",
+      "Does NOT work on CAN cars: most VW/Audi from 2005 and every US car from 2008",
+      "Each cable tested before shipping (USB ID and K-line echo)"
+    ],
+    "draft": true
+  }
+}

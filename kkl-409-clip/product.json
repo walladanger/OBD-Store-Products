@@ -1,0 +1,130 @@
+{
+  "id": "kkl-409-clip",
+  "sku": "OBD-KKL409-FT",
+  "name": "KKL 409.1 USB K-line cable (clip shell)",
+  "label_text": "KKL VAG-COM for 409.1 / CE",
+  "category": "OBD2 diagnostic cable",
+  "status": "draft - USB identity checked on one unit; no unit tested; no price set",
+  "sheet": "SHEET.md",
+  "connectors": {
+    "vehicle": "OBD-II (SAE J1962) 16-pin male",
+    "host": "USB-A, shows as a USB serial (virtual COM) port"
+  },
+  "obd_pins_expected": {
+    "4": "chassis ground",
+    "5": "signal ground",
+    "7": "K-line",
+    "15": "L-line",
+    "16": "+12 V battery (powers the K-line driver)"
+  },
+  "obd_pins_verified": false,
+  "protocols": [
+    "ISO 9141-2 (K-line)",
+    "ISO 14230 KWP2000 on K-line",
+    "VW KW1281 (older VAG modules)"
+  ],
+  "not_supported": [
+    "CAN (ISO 15765) - most VW/Audi 2005 and later, every US-market car 2008 and later",
+    "SAE J1850 PWM / VPW (older Ford / GM)",
+    "UDS over CAN",
+    "ELM327 apps - the cable does not answer ATZ / ATI"
+  ],
+  "vehicle_coverage": "VW, Audi, Seat and Skoda with K-line diagnostics, roughly 1996-2005 (some models to 2007); other K-line OBD-II cars of that era with suitable software. Check the car uses K-line, not CAN.",
+  "software": [
+    {
+      "name": "VCDS-Lite (Ross-Tech)",
+      "note": "made for third-party K-line cables; confirm with this cable before listing"
+    },
+    {
+      "name": "VAG-COM 311 / 409.1-era releases",
+      "note": "older K-line software; keep the port in COM1-COM4"
+    },
+    {
+      "name": "Generic K-line / KKL software",
+      "note": "any program that drives a plain COM-port KKL interface"
+    },
+    {
+      "name": "Tools that need the FTDI D2XX driver",
+      "note": "FTDI-chip cables only; decided by the chip report"
+    }
+  ],
+  "chip": "FTDI FT232R (FT232RL/RQ) - from first unit; genuine not confirmed",
+  "usb_vid_pid": "0403:6001 REV 0600 (first unit, serial AM6KP9MU)",
+  "usb_product_string": "FT232R USB UART",
+  "tested_hardware": {
+    "recorded": "2026-11-27",
+    "windows": "Windows 11",
+    "chip": "FTDI FT232R",
+    "vid": "0403",
+    "pid": "6001",
+    "rev": "0600",
+    "serial": "AM6KP9MU",
+    "windows_device": "USB Serial Converter + USB Serial Port",
+    "com_port": "COM3",
+    "driver": "FTDI VCP (Windows built-in / FTDI CDM), status OK",
+    "latency_timer": "16 ms (stock FTDI setting; set to 1 ms for K-line work)",
+    "elm327": "no reply to ATZ / ATI at 38400 baud (expected)"
+  },
+  "power": "USB powers the chip; +12 V on OBD pin 16 powers the K-line driver",
+  "setup": [
+    "Plug the cable into a USB port and wait for Windows to install the FTDI driver.",
+    "Device Manager > Ports (COM & LPT): note the COM number (for example COM3).",
+    "Port Properties > Port Settings > Advanced: set Latency Timer to 1 ms.",
+    "Keep the port in COM1-COM4; older VAG software only scans those ports.",
+    "Plug the OBD end into the car and switch the ignition ON (engine off is fine).",
+    "In the software, select the COM port, run its port test, then connect to a module."
+  ],
+  "troubleshooting": [
+    {"symptom": "App says no response or cannot read the adapter", "fix": "It is an ELM327 app. Use K-line software such as VCDS-Lite."},
+    {"symptom": "Port opens but no modules respond", "fix": "Ignition off, or the car uses CAN diagnostics (most cars from 2006 onward)."},
+    {"symptom": "Intermittent dropouts", "fix": "Set the latency timer to 1 ms and close other apps holding the COM port."},
+    {"symptom": "Software cannot find the port", "fix": "Move the port to COM1-COM4 in Advanced settings."},
+    {"symptom": "Blank driver event in Event Viewer", "fix": "Normal first event before the driver attaches; check Device Manager."}
+  ],
+  "requirements": [
+    "Windows 10 or 11 PC with a USB-A port",
+    "K-line diagnostic software that supports KKL interfaces"
+  ],
+  "in_box": [
+    "1 x KKL 409.1 USB to OBD-II cable"
+  ],
+  "cable_length_m": null,
+  "price_usd": null,
+  "market_reference": "Similar KKL 409.1 cables list for about $13-27 on Newegg (Nov 2026).",
+  "units_on_hand": null,
+  "units_tested": 0,
+  "units_report_folder": "units/",
+  "physical": {
+    "shell": "translucent red, snap-fit (no screws seen)",
+    "led": "red LED (Warwick: normally lights; off on 2026-11-27 while Windows had no driver loaded) - confirm whether it needs the USB driver or 12 V on pin 16",
+    "cable": "red translucent USB cable",
+    "colour": "red"
+  },
+  "photos": [
+    "photos/kkl-409-clip_connector-front_11760_ASSUMED.jpg",
+    "photos/kkl-409-clip_full_11666.jpg",
+    "photos/kkl-409-clip_full_11670.jpg",
+    "photos/kkl-409-clip_full_11671.jpg",
+    "photos/kkl-409-clip_full_11695.jpg",
+    "photos/kkl-409-clip_label-closeup_11667.jpg",
+    "photos/kkl-409-clip_label-wood_11763.jpg"
+  ],
+  "photo_notes": "kkl-409-clip_connector-front_11760_ASSUMED.jpg was taken on the same table as this cable; confirm it shows this model.",
+  "notes": [
+    "Passthrough cable: the FTDI chip makes a COM port and the K-line driver puts the data on OBD pin 7; the PC software does the protocol work.",
+    "Set the FTDI latency timer to 1 ms and keep the port in COM1-COM4 for older VAG software.",
+    "The CE mark on the shell is the factory's claim; you are the seller of record for what you list.",
+    "VAG-COM, VCDS and Ross-Tech are Ross-Tech product names; keep them out of the title and photos' main text. A 'works with VCDS-Lite' line is a compatibility statement - confirm it first."
+  ],
+  "listing": {
+    "title": "KKL 409.1 USB K-Line OBD2 Diagnostic Cable for VW, Audi, Seat, Skoda (about 1996-2005)",
+    "bullets": [
+      "USB to OBD-II K-line interface (KKL 409.1 type) for older VW-group cars",
+      "Talks ISO 9141-2, KWP2000 on K-line and VW KW1281",
+      "Shows up in Windows as a COM port; works with K-line diagnostic software such as VCDS-Lite",
+      "Does NOT work on CAN cars: most VW/Audi from 2005 and every US car from 2008",
+      "Each cable tested before shipping (USB ID and K-line echo)"
+    ],
+    "draft": true
+  }
+}
